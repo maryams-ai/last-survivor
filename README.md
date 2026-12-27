@@ -6,6 +6,10 @@ Built as a final project for CSC262 Artificial Intelligence Lab. The real proble
 
 ![Main menu](images/menu.jpg)
 
+## Play online
+
+**[Play in your browser](https://maryams-ai.github.io/last-survivor/)**, nothing to install. A computer with a keyboard and mouse works best; phones get touch controls. The first load can take 30 seconds or more.
+
 ## Run it
 
 You need Python 3 and a graphics card with OpenGL support. Developed and tested on Windows 11 with Python 3.14.

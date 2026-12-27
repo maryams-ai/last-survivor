@@ -3961,7 +3961,7 @@ class Game(ShowBase):
         opt = s.nearest_interactive()
         self.t_prompt.setText("Sleeping..." if s.sleeping else "[E] " + opt[0] if opt else "")
         hint, danger = self._hint(opt)
-        self.t_hint.setText(hint)
+        self.t_hint.setText(hint if self.big["root"].isHidden() else "")
         self.t_hint.setCardColor(*((0.55, 0.06, 0.04, 0.85) if danger else (0.02, 0.03, 0.03, 0.7)))
         self.t_msg.setText("\n".join(t for when, t in list(s.log)[-3:] if s.time - when < 6))
         self._draw_map(self.mini, s.x, s.y, 62)
@@ -4003,6 +4003,8 @@ class Game(ShowBase):
             return "Press E to pick up what is inside", False
         if s.walked < 3:
             return "Hold UP ARROW or W to walk.  LEFT / RIGHT arrows or the mouse to turn", False
+        if s.advice == "shelter":
+            return "It is night. Go back to the shelter (blue on the map)", False
         if s.mission == 1:
             return "Go to the yellow [E] sign and press E.  Find the axe and the flashlight", False
         if s.returning:
